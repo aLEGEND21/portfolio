@@ -21,7 +21,8 @@ export const metadata: Metadata = {
     title: "Arnav Murthi — Contact Card",
     description: profile.bio,
     url: "https://id.arnavm.com",
-    siteName: "Arnav Murthi",
+    // No `siteName` — embeds print it above the title, which already leads
+    // with the name.
     type: "website",
     // No `images` here — the colocated opengraph-image.tsx registers itself.
   },

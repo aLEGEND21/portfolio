@@ -4,10 +4,16 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/nav/Navbar";
 import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 import { projects } from "@/data/projects";
+import { baseOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Projects — Arnav Murthi",
   description: "All projects by Arnav Murthi.",
+  openGraph: {
+    ...baseOpenGraph,
+    title: "Projects — Arnav Murthi",
+    url: "/projects",
+  },
 };
 
 export default function ProjectsPage() {

@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { DM_Mono, Inter, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
+import { baseOpenGraph, siteDescription } from "@/lib/metadata";
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -23,25 +25,14 @@ const instrumentSans = Instrument_Sans({
   display: "swap",
 });
 
-// Absolute URLs (og:image thumbnail, og:url) resolve against this — switch
-// to https://arnavm.com when the site moves off the new. subdomain.
-const SITE_URL = "https://new.arnavm.com";
+// Absolute URLs (og:image, og:url) resolve against this.
+const SITE_URL = "https://arnavm.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Arnav Murthi — Full-Stack Developer",
-  description:
-    "Full-stack developer, founder, and freelance developer based in Chapel Hill, NC. Builder of ProfitGreen, Disthread, HireSpace, and more.",
-  openGraph: {
-    title: "Arnav Murthi — Full-Stack Developer",
-    description:
-      "Full-stack developer, founder, and freelance developer based in Chapel Hill, NC.",
-    url: "/",
-    siteName: "Arnav Murthi",
-    type: "website",
-    // Square icon so link embeds (Discord etc.) show a compact thumbnail.
-    images: [{ url: "/icon.png", width: 512, height: 512 }],
-  },
+  description: siteDescription,
+  openGraph: baseOpenGraph,
   // "summary" (not summary_large_image) keeps Discord's thumbnail small and
   // on the right instead of full-width at the bottom.
   twitter: {
@@ -50,7 +41,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Accent used by link embeds (Discord's sidebar color) and mobile chrome.
+  // Accent used by link embeds (Discord's sidebar color) and mobile chrome —
+  // keep in sync with --primary in globals.css.
   themeColor: "#2563eb",
 };
 
