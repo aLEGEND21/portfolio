@@ -9,7 +9,11 @@ export function proxy(request: NextRequest) {
   const host = request.headers.get("host") ?? "";
   const { pathname } = request.nextUrl;
   if (host.startsWith("id.") && !pathname.startsWith("/id-card")) {
-    return NextResponse.rewrite(new URL(`/id-card${pathname}`, request.url));
+    // No trailing slash on the root: Next 16.4+ answers a rewrite to
+    // `/id-card/` with a 308 to `/id-card`, which would leak the internal
+    // path into the address bar.
+    const target = pathname === "/" ? "/id-card" : `/id-card${pathname}`;
+    return NextResponse.rewrite(new URL(target, request.url));
   }
 }
 
