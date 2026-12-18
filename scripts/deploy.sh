@@ -8,6 +8,9 @@ set -euo pipefail
 IMAGE="portfolio"
 TAG="${1:?usage: deploy.sh <image-tag>}"
 STATE_DIR="/opt/portfolio"
+# Port the app listens on inside the container. It is deliberately not
+# published on the host: nginx-manager reaches the container by name over the
+# nginx-proxy network, and that must stay the only way in.
 PORT=3000
 
 mkdir -p "$STATE_DIR"
@@ -17,12 +20,15 @@ start_container() {
   docker rm -f "$IMAGE" > /dev/null 2>&1 || true
   docker run -d --name "$IMAGE" --restart unless-stopped \
     --network nginx-proxy \
-    -p "$PORT:3000" "$IMAGE:$1" > /dev/null
+    "$IMAGE:$1" > /dev/null
 }
 
+# Probes from inside the container, since the port isn't reachable from the
+# host. 127.0.0.1 rather than localhost: the server binds IPv4 only.
 healthy() {
   for _ in $(seq 1 30); do
-    curl -sf -o /dev/null "http://localhost:$PORT" && return 0
+    docker exec "$IMAGE" wget -q -O /dev/null "http://127.0.0.1:$PORT" \
+      2> /dev/null && return 0
     sleep 1
   done
   return 1
