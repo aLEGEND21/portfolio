@@ -182,7 +182,7 @@ export const projects: Project[] = [
     description:
       "A real-time chat application with infinite chat rooms allowing users to communicate with anyone, anywhere around the world.",
     image: chatappImage,
-    url: "https://chat.arnavm.com",
+    url: "https://github.com/aLEGEND21/ChatApp",
   },
 ];
 
