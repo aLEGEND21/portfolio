@@ -164,7 +164,7 @@ export const projects: Project[] = [
     description:
       "A platform for high school students to easily find and apply to internships. Built for the Summer Research & Innovation Program at the North Carolina School of Science and Mathematics.",
     image: hirespaceImage,
-    url: "https://hirespace.arnavm.com",
+    url: "https://github.com/aLEGEND21/HireSpace",
   },
   {
     id: "foodhub",
